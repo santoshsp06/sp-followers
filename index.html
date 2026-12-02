@@ -117,6 +117,10 @@ a.btn{display:block;text-align:center;text-decoration:none}
 #hist .ph .seg{width:150px}
 #hist .tgn{font-size:13px;color:var(--mute);margin:8px 0 2px}
 #settings select,#settings input.m{margin-top:8px}
+.kt{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--card);color:var(--ink);border:0;border-radius:14px;padding:13px 14px;font:600 15px 'Poppins',sans-serif;margin-top:4px;cursor:pointer;text-align:left}
+.kt .ar{color:var(--mute);font-size:16px}
+#settings{overflow-x:hidden}
+#settings input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;min-height:46px;text-align:left}
 .dwarn{background:#FBF0D5;border:1px solid var(--gold);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
 [data-theme=dark] .dwarn{background:#2B2616}
 .dwarn b{display:block;font:600 13.5px 'Poppins',sans-serif;margin-bottom:2px}
@@ -173,6 +177,8 @@ a.btn{display:block;text-align:center;text-decoration:none}
 <section id="hist"></section>
 
 <section id="settings">
+  <button type="button" class="kt" id="btnKeys" aria-expanded="false"><span>Keys and tokens</span><span class="ar" id="keysAr">▸</span></button>
+  <div id="keysBox" style="display:none">
   <label for="ytKey">YouTube API key</label>
   <input id="ytKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza...">
   <div class="hint">Key from Google Cloud. Stored only on this phone.</div>
@@ -190,6 +196,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
   <div class="hint">The "Expires" date from the Debugger. The app shows days left.</div>
 
   <button class="btn" id="btnSave">Save</button>
+  </div>
   <div class="dv" id="dvBox" style="margin-top:18px"></div>
   <label>History (daily follower counts)</label>
   <div class="hint">Saved on this phone. Connect Google Drive above to share it between phones, or export a backup file.</div>
@@ -566,9 +573,11 @@ a.btn{display:block;text-align:center;text-decoration:none}
     };r.readAsText(f);
   };
   $('btnHist').onclick=function(){showHist($('hist').style.display!=='block')};
+  function setKeys(open){$('keysBox').style.display=open?'block':'none';$('keysAr').textContent=open?'▾':'▸';$('btnKeys').setAttribute('aria-expanded',open?'true':'false')}
+  $('btnKeys').onclick=function(){setKeys($('keysBox').style.display==='none')};
   function showSettings(on){
     $('settings').style.display=on?'block':'none';$('home').style.display=on?'none':'block';$('hist').style.display='none';$('btnHist').textContent='📈';
-    if(on){buildDrive();loadGIS().catch(function(){});$('ytKey').value=get('ytKey');$('ytHandles').value=get('ytHandles');$('igToken').value=get('igToken');$('igExp').value=get('igExp')}
+    if(on){setKeys(!get('ytKey')&&!get('igToken'));buildDrive();loadGIS().catch(function(){});$('ytKey').value=get('ytKey');$('ytHandles').value=get('ytHandles');$('igToken').value=get('igToken');$('igExp').value=get('igExp')}
   }
   $('btnSet').onclick=function(){showSettings(true)};
   $('btnBack').onclick=function(){showSettings(false)};
