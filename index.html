@@ -242,6 +242,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
     for(var i=0;i<ds.length;i++){if(ds[i]<before&&typeof h[ds[i]][key]==='number')return {date:ds[i],count:h[ds[i]][key]}}
     return null;
   }
+  function sinceTxt(d,key){var t=jget(TSK,{})[d+'|'+key];return nice(d)+(t?', '+new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}):'')}
   function dEl(diff,cap){
     var e=el('div','dl '+(diff>0?'up':diff<0?'down':'zero'),(diff>0?'+':diff<0?'−':'')+fmt(Math.abs(diff)));
     if(cap)e.appendChild(el('small','',cap));return e;
@@ -256,7 +257,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
     var info=el('div','info');info.appendChild(el('div','nm',name));info.appendChild(el('div','un',sub));
     r.appendChild(av);r.appendChild(info);
     var cw=el('div','cw');cw.appendChild(el('div','cnt',fmt(count)));
-    if(key&&typeof count==='number'){var pv=prevOf(loadHist(),key,today());if(pv)cw.appendChild(dEl(count-pv.count,'since '+nice(pv.date)))}
+    if(key&&typeof count==='number'){var pv=prevOf(loadHist(),key,today());if(pv)cw.appendChild(dEl(count-pv.count,'since '+sinceTxt(pv.date,key)))}
     r.appendChild(cw);
     return r;
   }
@@ -409,7 +410,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
     top.appendChild(av);top.appendChild(inf);top.appendChild(pic(key));top.appendChild(ge);top.appendChild(xb);box.appendChild(top);
     box.appendChild(el('div','big',fmt(x.count)));
     var pv=(typeof x.count==='number')?prevOf(h,key,today()):null;
-    if(pv){var df=x.count-pv.count;box.appendChild(el('div','sm',(df>0?'+':df<0?'−':'')+fmt(Math.abs(df))+' since '+nice(pv.date)))}
+    if(pv){var df=x.count-pv.count;box.appendChild(el('div','sm',(df>0?'+':df<0?'−':'')+fmt(Math.abs(df))+' since '+sinceTxt(pv.date,key)))}
     // goal
     var goals=jget(GK,{}),goal=goals[key]||(typeof x.count==='number'?nextMil(x.count):null);
     if(goal&&typeof x.count==='number'){
